@@ -14,6 +14,7 @@ import net.minecraftforge.common.capabilities.*;
 import net.minecraftforge.common.util.INBTSerializable;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import org.jetbrains.annotations.NotNull;
@@ -195,16 +196,11 @@ public class PlayerPowerCapability implements INBTSerializable<CompoundTag> {
             if (event.getEntity() instanceof ServerPlayer sp) {
                 get(sp).ifPresent(cap -> cap.syncToClient(sp));
             }
-     @SubscribeEvent
-        public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-            if (event.getEntity() instanceof ServerPlayer sp) {
-                get(sp).ifPresent(cap -> cap.syncToClient(sp));
-            }
         }
 
         @SubscribeEvent
-        public static void onPlayerTick(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
-            if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
+        public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+            if (event.phase != TickEvent.Phase.END) return;
             if (!event.player.level().isClientSide && event.player instanceof ServerPlayer sp) {
                 get(sp).ifPresent(cap -> {
                     if (cap.getCooldownTicksRemaining() > 0) {
@@ -216,7 +212,5 @@ public class PlayerPowerCapability implements INBTSerializable<CompoundTag> {
                 });
             }
         }
-    }
-}   }
     }
 }
