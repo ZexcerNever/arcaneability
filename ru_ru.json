@@ -1,0 +1,18 @@
+{
+  "item.arcaneascension.potion_telekinesis": "Зелье Телекинеза",
+  "item.arcaneascension.potion_parkour": "Зелье Паркура",
+  "item.arcaneascension.potion_mob_freeze": "Зелье Остановки Мобoв",
+  "item.arcaneascension.potion_portals": "Зелье Порталов",
+  "item.arcaneascension.potion_necromancy": "Зелье Некромантии",
+  "item.arcaneascension.potion_lightning": "Зелье Молний",
+  "item.arcaneascension.potion_summon_weapon": "Зелье Призыва Оружия",
+  "item.arcaneascension.potion_time_slow": "Зелье Замедления Времени",
+  "item.arcaneascension.potion_purification": "Зелье Очищения",
+  "item.arcaneascension.astral_blade": "Астральный Клинок",
+  "item.arcaneascension.storm_halberd": "Грозовая Алебарда",
+  "item.arcaneascension.void_scythe": "Коса Бездны",
+  "key.arcaneascension.cast": "Применить абилку",
+  "key.arcaneascension.next_ability": "Следующая абилка",
+  "key.arcaneascension.prev_ability": "Предыдущая абилка",
+  "category.arcaneascension": "Arcane Ascension"
+}
