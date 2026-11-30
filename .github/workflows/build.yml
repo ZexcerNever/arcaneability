@@ -16,17 +16,47 @@ jobs:
           mkdir -p src/main/java/com/example/arcaneascension/{ability,capability,client,item,network,power,registry}
           mkdir -p src/main/resources/META-INF
           mkdir -p src/main/resources/assets/arcaneascension/lang
-          mv ArcaneAscensionMod.java src/main/java/com/example/arcaneascension/
-          mv AbilityExecutor.java src/main/java/com/example/arcaneascension/ability/
-          mv PlayerPowerCapability.java src/main/java/com/example/arcaneascension/capability/
-          mv ClientEvents.java PowerHudOverlay.java VfxRenderer.java src/main/java/com/example/arcaneascension/client/
-          mv PowerPotionItem.java src/main/java/com/example/arcaneascension/item/
-          mv ModNetwork.java CastAbilityPacket.java CycleAbilityPacket.java SyncPowerPacket.java src/main/java/com/example/arcaneascension/network/
-          mv PowerType.java src/main/java/com/example/arcaneascension/power/
-          mv ModItems.java src/main/java/com/example/arcaneascension/registry/
-          mv mods.toml src/main/resources/META-INF/
-          mv pack.mcmeta src/main/resources/
-          mv ru_ru.json src/main/resources/assets/arcaneascension/lang/
+          [ -f ArcaneAscensionMod.java ] && mv ArcaneAscensionMod.java src/main/java/com/example/arcaneascension/ || true
+          [ -f AbilityExecutor.java ] && mv AbilityExecutor.java src/main/java/com/example/arcaneascension/ability/ || true
+          [ -f PlayerPowerCapability.java ] && mv PlayerPowerCapability.java src/main/java/com/example/arcaneascension/capability/ || true
+          [ -f ClientEvents.java ] && mv ClientEvents.java src/main/java/com/example/arcaneascension/client/ || true
+          [ -f PowerHudOverlay.java ] && mv PowerHudOverlay.java src/main/java/com/example/arcaneascension/client/ || true
+          [ -f VfxRenderer.java ] && mv VfxRenderer.java src/main/java/com/example/arcaneascension/client/ || true
+          [ -f ModItemColors.java ] && mv ModItemColors.java src/main/java/com/example/arcaneascension/client/ || true
+          [ -f PowerPotionItem.java ] && mv PowerPotionItem.java src/main/java/com/example/arcaneascension/item/ || true
+          [ -f ModNetwork.java ] && mv ModNetwork.java src/main/java/com/example/arcaneascension/network/ || true
+          [ -f CastAbilityPacket.java ] && mv CastAbilityPacket.java src/main/java/com/example/arcaneascension/network/ || true
+          [ -f CycleAbilityPacket.java ] && mv CycleAbilityPacket.java src/main/java/com/example/arcaneascension/network/ || true
+          [ -f SyncPowerPacket.java ] && mv SyncPowerPacket.java src/main/java/com/example/arcaneascension/network/ || true
+          [ -f PowerType.java ] && mv PowerType.java src/main/java/com/example/arcaneascension/power/ || true
+          [ -f ModItems.java ] && mv ModItems.java src/main/java/com/example/arcaneascension/registry/ || true
+          [ -f mods.toml ] && mv mods.toml src/main/resources/META-INF/ || true
+          [ -f pack.mcmeta ] && mv pack.mcmeta src/main/resources/ || true
+          [ -f ru_ru.json ] && mv ru_ru.json src/main/resources/assets/arcaneascension/lang/ || true
+
+      - name: Generate Item Models JSON
+        run: |
+          mkdir -p src/main/resources/assets/arcaneascension/models/item
+          for p in potion_telekinesis potion_parkour potion_mob_freeze potion_portals potion_necromancy potion_lightning potion_summon_weapon potion_time_slow potion_purification; do
+            cat <<EOF > src/main/resources/assets/arcaneascension/models/item/${p}.json
+          {
+            "parent": "minecraft:item/generated",
+            "textures": {
+              "layer0": "minecraft:item/potion_overlay",
+              "layer1": "minecraft:item/potion"
+            }
+          }
+          EOF
+          done
+          cat <<EOF > src/main/resources/assets/arcaneascension/models/item/astral_blade.json
+          {"parent":"minecraft:item/handheld","textures":{"layer0":"minecraft:item/diamond_sword"}}
+          EOF
+          cat <<EOF > src/main/resources/assets/arcaneascension/models/item/storm_halberd.json
+          {"parent":"minecraft:item/handheld","textures":{"layer0":"minecraft:item/trident"}}
+          EOF
+          cat <<EOF > src/main/resources/assets/arcaneascension/models/item/void_scythe.json
+          {"parent":"minecraft:item/handheld","textures":{"layer0":"minecraft:item/netherite_hoe"}}
+          EOF
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
