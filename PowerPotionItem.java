@@ -47,3 +47,6 @@ public class PowerPotionItem extends PotionItem {
         return true;
     }
 }
+public PowerType getGrantedPower() {
+        return grantedPower;
+    }
