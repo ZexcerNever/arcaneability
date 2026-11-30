@@ -7,7 +7,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.level.Level;
@@ -20,6 +19,10 @@ public class PowerPotionItem extends PotionItem {
         super(properties);
         this.grantedPower = grantedPower;
         this.isPurification = isPurification;
+    }
+
+    public PowerType getGrantedPower() {
+        return grantedPower;
     }
 
     @Override
@@ -47,6 +50,3 @@ public class PowerPotionItem extends PotionItem {
         return true;
     }
 }
-public PowerType getGrantedPower() {
-        return grantedPower;
-    }
